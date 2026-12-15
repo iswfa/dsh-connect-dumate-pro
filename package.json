@@ -1,11 +1,11 @@
 {
-  "name": "dsh-connect-dumate",
-  "version": "1.0.3-autocapture.1",
-  "description": "DeepSeek Harness DuMate provider — forked from danniod/dsh-connect-dumate (MIT), adding automatic local login-state capture from the DuMate desktop client.",
-  "displayName": "DSH Connect DuMate",
-  "description": "Connect DeepSeek Harness (DSH) to DuMate (Baidu Dazi) cloud models through a managed account pool",
+  "name": "dsh-connect-dumate-pro",
+  "version": "1.1.0",
+  "displayName": "DSH Connect DuMate Pro",
+  "description": "百度搭子 DuMate 模型接入 DeepSeek Harness：自动读取本机桌面端登录态、毛玻璃设置页、tools 转发与账号池。fork 自 danniod/dsh-connect-dumate（MIT），保留原作者署名。",
   "license": "MIT",
-  "author": "dannio",
+  "author": "AI-HUB",
+  "contributors": ["dannio (original author, MIT)"],
   "repository": "https://github.com/danniod/dsh-connect-dumate",
   "type": "module",
   "engines": {
@@ -20,12 +20,15 @@
       "default": "./lib/index.js"
     },
     "./client": "./lib/client.js",
+    "./icon": "./icon.svg",
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
   "files": [
     "lib",
     "cordis.patch.yml",
+    "icon.svg",
+    "AUTOCAPTURE-NOTE.md",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
     "README.md",

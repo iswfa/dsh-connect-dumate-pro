@@ -145,7 +145,7 @@ interface HostContext {
     warn(...args: unknown[]): void;
   };
 }
-declare const name = "dsh-connect-dumate";
+declare const name = "dsh-connect-dumate-pro";
 declare const inject: string[];
 /** Cordis 会对此调用 .validate()；字段标记为 volatile，缺省即「尚未配置」。 */
 declare const Config: ReturnType<typeof z.object>;
