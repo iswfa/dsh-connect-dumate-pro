@@ -3,3 +3,7 @@
 - insert:
     - id: dsh-connect-dumate-pro
       name: 'dsh-connect-dumate-pro'
+      config:
+        enabledModelIds: []
+        contextBudgets: {}
+        accountRefreshSeconds: 60
