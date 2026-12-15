@@ -4,9 +4,14 @@
   "displayName": "DSH Connect DuMate Pro",
   "description": "百度搭子 DuMate 模型接入 DeepSeek Harness：自动读取本机桌面端登录态、毛玻璃设置页、tools 转发与账号池。fork 自 danniod/dsh-connect-dumate（MIT），保留原作者署名。",
   "license": "MIT",
-  "author": "AI-HUB",
-  "contributors": ["dannio (original author, MIT)"],
-  "repository": "https://github.com/danniod/dsh-connect-dumate",
+  "author": {
+    "name": "李星星",
+    "url": "https://dabangui.com"
+  },
+  "contributors": [
+    "dannio (original author, MIT)"
+  ],
+  "repository": "https://github.com/dabangui/dsh-connect-dumate-pro",
   "type": "module",
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
@@ -89,5 +94,6 @@
   },
   "dependencies": {
     "playwright-core": "^1.65.1"
-  }
+  },
+  "homepage": "https://www.dabangui.com/skill/dsh-connect-dumate-pro/"
 }

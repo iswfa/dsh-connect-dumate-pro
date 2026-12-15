@@ -36,3 +36,22 @@
 本项目基于 danniod/dsh-connect-dumate（MIT）改造，完整第三方声明见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)，自动抓号部分的算法来源见 [`AUTOCAPTURE-NOTE.md`](AUTOCAPTURE-NOTE.md)。原 `LICENSE` 中的版权声明按 MIT 要求原样保留。
 
 本 fork 的改造部分：`lib/index.js`（自动抓号 + settings 注册）、`lib/client.js`（毛玻璃 UI + 设置页接入）、`icon.svg`。产品名、图标、界面文案均已改为 pro 版，但**不抹除原作者署名与 MIT 声明**。
+
+## 🔗 相关地址
+
+| 渠道 | 地址 |
+|---|---|
+| **官网作品页**（含设置界面演示与安装说明） | https://www.dabangui.com/skill/dsh-connect-dumate-pro/ |
+| **npm 包** | https://www.npmjs.com/package/dsh-connect-dumate-pro |
+| **GitHub 源码** | https://github.com/dabangui/dsh-connect-dumate-pro |
+
+## 👤 作者
+
+**李星星**
+
+- 抖音：`103991452`
+- 官网：[dabangui.com](https://dabangui.com)
+
+## 📄 许可协议
+
+MIT License © 2026 李星星（pro fork 改造部分）；上游 danniod/dsh-connect-dumate 的 MIT 声明原样保留，见 [`LICENSE`](LICENSE)。
