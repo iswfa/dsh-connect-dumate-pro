@@ -37,6 +37,7 @@
     "docs/README.md",
     "docs/README.en.md",
     "docs/DESIGN.md",
+    "docs/PRO-FORK.md",
     "docs/images"
   ],
   "scripts": {

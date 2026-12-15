@@ -1,3 +1,6 @@
+> **pro fork 注记**：本文是上游 `danniod/dsh-connect-dumate` v1.0.0 的原文档，按 MIT 要求保留。
+> pro fork 的实际差异见 [`PRO-FORK.md`](PRO-FORK.md)；冲突时以 pro 文档为准。
+
 # 版本与实现说明（VERSION & IMPLEMENTATION）
 
 > 本文件承接从根 [`README.md`](../README.md) 移出的两部分内容：**版本相关**（兼容性、版本沿革、验证覆盖与边界）与**设计说明**（实现概览、工作原理、只读探针、脱敏实测、目录结构）。

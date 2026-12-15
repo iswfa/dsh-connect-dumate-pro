@@ -1,5 +1,13 @@
 # 第三方声明与致谢（THIRD PARTY NOTICES）
 
+> **pro fork 声明**：本包 `dsh-connect-dumate-pro` fork 自 `danniod/dsh-connect-dumate`（MIT，
+> Copyright (c) 2026 dannio），下文原作者的致谢与合规声明按 MIT 要求**原样保留**。
+> pro 版另增两点来源：① 自动抓号算法直译自本工作区 `01_源码_walingo-ai-hub/adapters/dumate.go`
+> （MIT，源头 [dumate2api](https://github.com/wearetheone777/dumate2api)，MIT），详见
+> [`AUTOCAPTURE-NOTE.md`](AUTOCAPTURE-NOTE.md)；② 设置页毛玻璃视觉参考用户提供的
+> `dsh_connect_dumate.html` 设计稿（视觉参考，未复制其代码）。产品名、图标与界面文案已改为 pro，
+> **原作者署名与 MIT 声明不删改**。以下为上游原文。
+
 本文件随包分发，记录本项目的参考来源、各自的许可证义务，以及这些事实如何随包保留。
 本项目 `dsh-connect-dumate` 以 MIT License 发布，版权见 `LICENSE`。
 

@@ -1,3 +1,6 @@
+> **pro fork 注记**：本文是上游原发布规程（针对含 `src/`/`tests/` 的源码仓库），按 MIT 要求保留。
+> pro fork 工作区只含 `lib/` 运行产物与打包文件，实际差异见 `docs/PRO-FORK.md`。
+
 # 发布流程（RELEASING）
 
 > 本文件是仓库内发布规程。当前仓库已有 `package.json`、构建脚本、20 个测试文件（238 个用例）与 `lib/` 产物；`0.3.1` 在 `0.3.0` 云端账号池单模式（浏览器登录、Cookie 落盘、按账号换票、手动/自动调度）之上增加按账号积分余额/流水查询、opt-in 自动签到与免费抽奖防重复，由 typecheck、238 个离线单测与 tsdown 构建覆盖，**`1.0.0` 已在真实 DSH 宿主实测通过**。`0.3.2` 为补丁版本，仅补 `package.json` 的 `repository` 字段（供市场 probe-npm 验证仓库归属），无功能变更。`0.3.3` 增加积分余额与即将过期积分落盘缓存、流水分 tab 与检索分页、签到改用 console 域并携带 CSRF token。历史版本（`0.1.0`–`0.2.5`）为本机桌面端自动同步 / Web 直连 / 独立网关时代，已随 `0.3.0` 删除。`1.0.0` 适配 DSH 0.3.0：`engines.dsh` 设为 `^0.3.0-rc.1`、peer 收窄到 `>=0.3.0-rc.1 <0.4.0-0`、React 19，并移除 DSH 0.3.0 已废弃的 `@deepseek-ai/dsh-client-ui-settings-plugins` 注入；由 0.3.0-rc.1 依赖下的 typecheck、238 单测、构建与 pack 清单覆盖。

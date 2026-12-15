@@ -1,3 +1,6 @@
+> **pro fork note**: This is the upstream `danniod/dsh-connect-dumate` v1.0.0 document, kept per MIT.
+> See [`PRO-FORK.md`](PRO-FORK.md) for the actual pro fork differences; pro docs win on conflicts.
+
 # Version & implementation notes
 
 > This file carries the two parts moved out of the root [`README.md`](../README.md): **version-related** facts (compatibility, release history, verification coverage and boundaries) and the **design notes** (implementation overview, how it works, read-only probes, desensitised measurements, directory layout).
