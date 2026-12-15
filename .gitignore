@@ -1,0 +1,22 @@
+# 备份文件（重写前的 client.js 备份等）
+*.bak
+*.bak-*
+
+# 运行时数据（含真实登录态，绝不入库）
+data/
+*.state.json
+account.json
+auth-session.json
+credentials.json
+*.credentials.json
+.env
+.env.*
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
