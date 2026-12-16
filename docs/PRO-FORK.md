@@ -30,6 +30,10 @@
 
 ## 已知限制（pro 版实测）
 
-- `deepseek-v41-flash` 模型返回 `HTTP 429 user_rate_limit_exceeded`（百度用户级限流），
-  同一账号下 `model-text`、`deepseek-v4-flash-0731` 正常。换模型或等待窗口即可，非插件缺陷。
+- 429 是**模型/通道级的动态限流**：同一账号下某个模型可能返回 `HTTP 429 user_rate_limit_exceeded`，
+  而其它模型正常；列表里的模型 id 是通道别名，网关会动态映射到真实模型（如 `deepseek-v41-flash` →
+  `deepseek-v4.1-flash-low-latency-1017`），因此即使高端账号也可能被某个模型通道限流。
+- 429 的真实恢复期在非标准毫秒头 `Guard-Retry-After-Ms`，每次被拒请求会重置/延长惩罚窗口——不要立刻重试。
+  插件按「账号 + 模型」冷却并展示错误码与预计恢复时间（模型列表对应行），其它模型不受影响；不主动重试 429。
 - 聊天会话标题等系统内部请求也走 dumate provider，若当前模型被限流同样显示 429。
+- 机制与来源出处见 [`CHANGELOG.md`](../CHANGELOG.md)（v1.1.2 条目）。

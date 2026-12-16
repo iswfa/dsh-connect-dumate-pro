@@ -21,9 +21,12 @@ Current version `1.1.0`, targeting DSH `^0.3.0-rc.1`.
 
 ## Verified limitations
 
-- **`deepseek-v41-flash` is rate-limited** by Baidu at the user level: the same account returns `HTTP 429 user_rate_limit_exceeded` for this model while `model-text` and `deepseek-v4-flash-0731` work. Switch model or wait for the window to pass — this is not a plugin bug.
+- **429 is model/channel-scoped dynamic rate limiting**: a model may return `HTTP 429 user_rate_limit_exceeded` for one account while other models work; the catalog ids are channel aliases that the gateway maps to a real model (e.g. `deepseek-v41-flash` → `deepseek-v4.1-flash-low-latency-1017`), so even a high-tier account can be limited on one model channel. Switch model or wait out the estimated recovery time; retrying rapidly resets/extends the penalty window. This is not a plugin bug or an account-tier issue.
+- The plugin never retries 429 itself: it reads `Guard-Retry-After-Ms` (or the standard `Retry-After`), shows the **error code and estimated recovery time** on that model row in the model list, and cools down per (account, model) so the same upstream is not hit again; other models are unaffected.
 - Internal system requests (e.g. session title) also go through the dumate provider and may surface 429 for that model.
 - Image input depends on each model's multimodal flag and has not been exhaustively verified.
+
+> See the [CHANGELOG](CHANGELOG.md) (v1.1.2) for the 429 mechanism and source references.
 
 ## Install
 
