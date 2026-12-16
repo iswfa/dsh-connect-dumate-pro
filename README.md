@@ -31,6 +31,10 @@
 
 安装后在左侧栏「设置 → DuMate Pro」配置账号与模型；聊天窗口选中 dumate 模型后会看到积分胶囊。
 
+## 🎁 邀请有礼
+
+**用 Dumate 走我的专属链接，咱俩各领 2000 积分，我的邀请码是：`6FBJD8V`**
+
 ## 致谢与许可
 
 本项目基于 danniod/dsh-connect-dumate（MIT）改造，完整第三方声明见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)，自动抓号部分的算法来源见 [`AUTOCAPTURE-NOTE.md`](AUTOCAPTURE-NOTE.md)。原 `LICENSE` 中的版权声明按 MIT 要求原样保留。
