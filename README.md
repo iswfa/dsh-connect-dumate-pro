@@ -48,9 +48,9 @@
 
 | 渠道 | 地址 |
 |---|---|
-| **官网作品页**（含设置界面演示与安装说明） | https://www.dabangui.com/skill/dsh-connect-dumate-pro/ |
+| **官网作品页**（含设置界面演示与安装说明） | https://www.dabangui.com/app/dsh-connect-dumate-pro/ |
 | **npm 包** | https://www.npmjs.com/package/dsh-connect-dumate-pro |
-| **GitHub 源码** | https://github.com/dabangui/dsh-connect-dumate-pro |
+| **GitHub 源码** | https://github.com/iswfa/dsh-connect-dumate-pro |
 
 ## 👤 作者
 
