@@ -2,6 +2,14 @@
 
 本文件记录 `dsh-connect-dumate-pro` 的版本变更。上游 `danniod/dsh-connect-dumate` 的原始记录见原仓库。
 
+## v1.1.4 — 2026-12-19
+
+### 设置页模型列表显示识图能力
+
+- `lib/client.js`：模型表格新增「识图」列（英文为 `Vision`），逐模型显示上游声明的图片输入能力
+  （`multimodalFlag`，来自云端目录 `modalities.input` 是否含 `image`）：支持 / 不支持 / 未知，
+  并在提示里说明判定依据。`multimodalFlag` 为 `null` 的旧缓存或未声明输入模态的条目显示「未知」。
+
 ## v1.1.2 — 2026-12-16
 
 ### 429 限流：记录预计恢复时间与错误码，并按「账号 + 模型」冷却

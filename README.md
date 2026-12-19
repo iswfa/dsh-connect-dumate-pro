@@ -15,6 +15,7 @@
 - **自动抓号**：启动时读取 `%APPDATA%\qianfan-desktop-app\auth.json` + `.cookie-key`，用 AES-256-GCM 解出 `accountProfiles[]` 的全部账号 Cookie，按 BDUSS 尾去重后导入账号池。无需手动粘贴 Cookie。
 - **账号池**：按账号向云端换发短期 token（提前 5 分钟刷新、并发去重、401 清缓存），双域容灾，Cookie 明文落在 `~/.dsh/dsh-connect-dumate-pro.settings.json`（mode 0600），任何公开响应不回显 Cookie。
 - **模型目录**：只来自云端网关 `GET https://dumate-svc.baidu.com/gateway/apis/v1/models`，按 id 过滤 embedding / rerank / ocr / image 等非对话条目；自动模型折叠为 text / mm 两个通道，各档位可逐次切换。
+- **识图标记**：设置页模型表格里的「识图」列直接显示上游 `modalities.input` 是否含 `image`（支持 / 不支持 / 未知），与模型目录里的 `multimodalFlag` 一致。
 - **tools 转发**：向上游转发 `tools` / `tool_choice`，把上游 `tool_calls` 分片累积成 DSH 的 tool-call 块。已实测：用 `model-text` 带工具请求，网关返回 `finish_reason: tool_calls` 与完整函数调用。
 - **积分 / 签到 / 抽奖**：按账号查余额与近 30 日流水，签到与抽奖相互独立、默认关闭、逐账号 opt-in；余额与即将过期积分四舍五入展示，失败保留上次快照。
 - **composer 积分胶囊**：仅在聊天窗口选中 dumate 模型时显示；点开看账号池，右上角齿轮直接跳到宿主「设置 → DuMate Pro」。
