@@ -1,6 +1,6 @@
 {
   "name": "dsh-connect-dumate-pro",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "displayName": "DSH Connect DuMate Pro",
   "description": "百度搭子 DuMate 模型接入 DeepSeek Harness：自动读取本机桌面端登录态、毛玻璃设置页、tools 转发与账号池。fork 自 danniod/dsh-connect-dumate（MIT），保留原作者署名。",
   "license": "MIT",

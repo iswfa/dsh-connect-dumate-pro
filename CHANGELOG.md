@@ -2,7 +2,7 @@
 
 本文件记录 `dsh-connect-dumate-pro` 的版本变更。上游 `danniod/dsh-connect-dumate` 的原始记录见原仓库。
 
-## v1.1.4 — 2026-12-19
+## v1.2.0 — 2026-12-19
 
 ### 设置页模型列表显示识图能力
 
