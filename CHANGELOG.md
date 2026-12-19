@@ -9,6 +9,10 @@
 - `lib/client.js`：模型表格新增「识图」列（英文为 `Vision`），逐模型显示上游声明的图片输入能力
   （`multimodalFlag`，来自云端目录 `modalities.input` 是否含 `image`）：支持 / 不支持 / 未知，
   并在提示里说明判定依据。`multimodalFlag` 为 `null` 的旧缓存或未声明输入模态的条目显示「未知」。
+- `lib/index.js`：修复普通模型（`qwen4-max` 等）的 `inputModalities` 被错误地固定成仅 `text` 的问题。
+  `toDiscoveredModels` 与 `resolveModel` 现在按模型自身 `multimodalFlag` 声明 `["text","image"]`
+  （自动组仍只有 `mm` 通道声明图片）。此前 DSH 宿主会因此把普通识图模型判为“当前模型不支持图片”，
+  粘贴图片时直接被拦截、请求发不出去。
 
 ## v1.1.2 — 2026-12-16
 
