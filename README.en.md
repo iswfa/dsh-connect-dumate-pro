@@ -8,9 +8,14 @@ Forked from [danniod/dsh-connect-dumate](https://github.com/danniod/dsh-connect-
 2. **UI lives only in the host Settings page**, following the native section rule used by WorkBuddy / Trae — no duplicate settings card on the Plugins page;
 3. **Glassmorphism UI** aligned with the design mockup, plus fixes for scrolling, navigation and feedback.
 
-Current version `1.2.2`, targeting DSH `^0.3.0-rc.1`.
+Current version `1.2.3`, targeting DSH `^0.3.0-rc.1`.
 
 ## Recent updates
+
+### v1.2.3 (2026-12-22): clearer check-in / draw feedback
+
+- Manual check-in now reports “Checked in successfully”, “Checked in today”, “Check-in failed. Please try again.” or “Check-in in progress. Refresh shortly.”.
+- Manual draw shows “Drawing…” immediately; when no draws remain it shows “No draws remaining today”; successful draws show the points/prize result.
 
 ### v1.2.2 (2026-12-22): auto-draw gate fix
 
