@@ -2,6 +2,25 @@
 
 本文件记录 `dsh-connect-dumate-pro` 的版本变更。上游 `danniod/dsh-connect-dumate` 的原始记录见原仓库。
 
+## v1.2.1 — 2026-12-22
+
+### 修复积分签到 / 抽奖被上游版本校验拒绝（410105）
+
+- 现象：设置页点「立即签到」失败；直接调用上游 `POST /api/dumate/points/loginBonus` 返回
+  HTTP 200 但 `{"code":410105,"success":false,"result":false}`，message 为
+  「您当前版本无法参加此活动，请更新成最新版本」。`loginBonusInfo` 能正常返回，`hasIssued` 一直为 false。
+- 原因：`dumate-pro` 签到请求没有带客户端版本头；抽奖请求里的 `dumate-version` 仍写死为 1.0.92。
+  上游活动接口已要求较新版本，本机搭子客户端当前为 1.0.102.652。
+- 修复：
+  - 新增 `readDumateClientVersion()`：读取本机 `%APPDATA%/qianfan-desktop-app/app.json` 的版本
+    （优先取 `pendingLaunchReports[].version` / `fileAssociationSyncVersion` 中最高者），
+    读不到回退到 `1.0.102.652`。
+  - `checkInRequest()` 补齐 `dumate-version`、`x-dumate-client-type: desktop`、`x-dumate-channel: default`、
+    对应 User-Agent 与 `content-type: application/json`。
+  - `drawRequest()` 不再写死 1.0.92，统一使用 `readDumateClientVersion()` 与同一 UA。
+- 实测（2026-12-22）：用本机版本 1.0.102 调用签到接口成功，响应 `code:0 / success:true`，
+  `loginBonusInfo.hasIssued` 由 false 变 true，余额从 4500 增至 5000。
+
 ## v1.2.0 — 2026-12-19
 
 ### 设置页模型列表显示识图能力
