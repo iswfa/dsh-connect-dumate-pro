@@ -8,9 +8,15 @@ Forked from [danniod/dsh-connect-dumate](https://github.com/danniod/dsh-connect-
 2. **UI lives only in the host Settings page**, following the native section rule used by WorkBuddy / Trae — no duplicate settings card on the Plugins page;
 3. **Glassmorphism UI** aligned with the design mockup, plus fixes for scrolling, navigation and feedback.
 
-Current version `1.2.1`, targeting DSH `^0.3.0-rc.1`.
+Current version `1.2.2`, targeting DSH `^0.3.0-rc.1`.
 
 ## Recent updates
+
+### v1.2.2 (2026-12-22): auto-draw gate fix
+
+- Auto-captured desktop accounts had no `consoleCookieVerified` flag, so draw returned `loginRequired` immediately and auto-draw never reached upstream.
+- Draw now accepts a cookie that already carries the console session (`BDUSS` + `bce-long-term-sessionid`); existing accounts need no re-login.
+- Upstream draw POST verified with the current client version (1.0.102.652): won 50 points, remaining draws went 1 → 0.
 
 ### v1.2.1 (2026-12-22): check-in / draw fix
 

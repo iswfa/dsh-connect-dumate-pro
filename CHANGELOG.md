@@ -2,6 +2,18 @@
 
 本文件记录 `dsh-connect-dumate-pro` 的版本变更。上游 `danniod/dsh-connect-dumate` 的原始记录见原仓库。
 
+## v1.2.2 — 2026-12-22
+
+### 修复自动抽奖被 consoleCookieVerified 误挡
+
+- 现象：自动抓取的桌面端账号 `consoleCookieVerified` 没有写入，`draw()` / `createDrawFlow` 会直接返回
+  `loginRequired`，自动抽奖永远不真正请求上游；账号页显示“抽奖需重新登录”。
+- 修复：抽奖判定改为 `consoleCookieVerified === true` **或** Cookie 已含 console 会话
+  （`BDUSS` + `bce-long-term-sessionid` 双 cookie）；自动导入、手动粘贴 Cookie 满足条件时也写上该标记。
+  已有自动抓取账号无需重新登录即可通过。
+- 实测：用本机当前客户端版本（1.0.102.652）调用 `growth-plan/draw` POST 成功，抽中 50 积分，
+  `remaining_draws` 从 1 变为 0；同一请求使用该账号 Cookie（不带 `consoleCookieVerified` 标记）。
+
 ## v1.2.1 — 2026-12-22
 
 ### 修复积分签到 / 抽奖被上游版本校验拒绝（410105）
