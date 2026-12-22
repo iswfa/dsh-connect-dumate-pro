@@ -8,7 +8,22 @@ Forked from [danniod/dsh-connect-dumate](https://github.com/danniod/dsh-connect-
 2. **UI lives only in the host Settings page**, following the native section rule used by WorkBuddy / Trae — no duplicate settings card on the Plugins page;
 3. **Glassmorphism UI** aligned with the design mockup, plus fixes for scrolling, navigation and feedback.
 
-Current version `1.1.0`, targeting DSH `^0.3.0-rc.1`.
+Current version `1.2.1`, targeting DSH `^0.3.0-rc.1`.
+
+## Recent updates
+
+### v1.2.1 (2026-12-22): check-in / draw fix
+
+- **Symptom**: clicking “Check in now” failed with “Check-in not confirmed. Please try again”; `loginBonusInfo` worked and returned `hasIssued=false`, but `POST /api/dumate/points/loginBonus` returned HTTP 200 with `code:410105` — “您当前版本无法参加此活动，请更新成最新版本”.
+- **Fix**: check-in/draw now read the local DuMate desktop client version from `%APPDATA%\qianfan-desktop-app\app.json` (fallback `1.0.102.652`) and send `dumate-version` plus desktop client headers. Previously check-in sent no version and draw was hard-coded to `1.0.92`.
+- **After updating**, restart DSH or reload the plugin. If the installed DuMate desktop client itself is too old, upstream may still reject it; update the client first.
+
+### v1.2.0 (2026-12-19): image-input capability
+
+- The settings model table now has a “Vision” column (Supported / Not supported / Unknown).
+- Fixed direct multimodal models (e.g. `qwen4-max`) reporting `inputModalities` as text-only, which made DSH block pasted images with “the current model does not support images”.
+
+See [CHANGELOG.md](CHANGELOG.md) for the full history.
 
 ## Features
 
@@ -25,6 +40,7 @@ Current version `1.1.0`, targeting DSH `^0.3.0-rc.1`.
 - The plugin never retries 429 itself: it reads `Guard-Retry-After-Ms` (or the standard `Retry-After`), shows the **error code and estimated recovery time** on that model row in the model list, and cools down per (account, model) so the same upstream is not hit again; other models are unaffected.
 - Internal system requests (e.g. session title) also go through the dumate provider and may surface 429 for that model.
 - Image input depends on each model's multimodal flag and has not been exhaustively verified.
+- Check-in/draw carry the local DuMate desktop client version (read from `app.json`, fallback `1.0.102.652`). If upstream returns `410105` (“your current version cannot join this activity; please update”), update the local DuMate client before retrying.
 
 > See the [CHANGELOG](CHANGELOG.md) (v1.1.2) for the 429 mechanism and source references.
 
