@@ -1,5 +1,9 @@
 # dsh-connect-dumate-pro
 
+## 🎁 邀请有礼
+
+**用 Dumate 走我的专属链接，咱俩各领 2000 积分，我的邀请码是：`6FBJD8V`**
+
 把 **DuMate（百度搭子）** 云端模型接入 **DeepSeek Harness（DSH）** 的模型提供方插件。
 
 本插件 fork 自 [danniod/dsh-connect-dumate](https://github.com/danniod/dsh-connect-dumate)（MIT，Copyright (c) 2026 dannio），在保留原作者全部致谢与许可证声明的前提下，针对本机使用场景做了三点改造：
@@ -68,10 +72,6 @@
 插件管理器安装本地目录：设置 → 插件 → 添加插件 → 指向本目录；或用 `plugin_manager install_bundle` 指向本目录。profile 会自动加入 `dsh-connect-dumate-pro` bundle。
 
 安装后在左侧栏「设置 → DuMate Pro」配置账号与模型；聊天窗口选中 dumate 模型后会看到积分胶囊。
-
-## 🎁 邀请有礼
-
-**用 Dumate 走我的专属链接，咱俩各领 2000 积分，我的邀请码是：`6FBJD8V`**
 
 ## 致谢与许可
 
